@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Home |
+ Diabetes Risk Predictor{% endblock %}
+{% block content %}
+<section id="home" class="section">
+  
+  <div class="home-content-box"> <h1 class="lang-en">Welcome to the Diabetes Risk Predictor</h1>
+    <h1 class="lang-my" style="display:none;">Selamat datang ke Sistem Ramalan Risiko Diabetes</h1>
+    
+    <p class="lang-en">This system helps healthcare professionals and patients assess early diabetes risk using predictive analytics.</p>
+    <p class="lang-my" style="display:none;">Sistem ini membantu profesional penjagaan kesihatan dan pesakit menilai risiko awal diabetes menggunakan analitik ramalan.</p>
+
+    <div class="cta">
+      <a class="button" href="{{ url_for('model_insights') }}">
+        <span class="lang-en">Open Model Insights</span>
+        <span class="lang-my" style="display:none;">Buka Analisis Model</span>
+      </a>
+      <a class="button secondary" href="{{ url_for('prediction') }}">
+        <span class="lang-en">Start Prediction</span>
+        <span class="lang-my" style="display:none;">Mula Ramalan</span>
+      </a>
+    </div>
+  </div>
+  
+</section>
+{% endblock %}

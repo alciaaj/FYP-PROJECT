@@ -1,0 +1,12 @@
+{
+    "mean_auc_score": 1.0,
+    "final_accuracy": 1.0,
+    "validation_method": "5-Fold Stratified Cross-Validation",
+    "top_features": {
+        "BMI": 0.2459,
+        "FastingGlucose": 0.2331,
+        "HbA1c": 0.224,
+        "FamilyHistory": 0.1925,
+        "Cholesterol": 0.0349
+    }
+}

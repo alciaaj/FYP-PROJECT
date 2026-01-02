@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% block 
+title %}<span class="lang-en">Prediction</span><span class="lang-my" style="display:none;">Ramalan</span> | Diabetes Risk Predictor{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 class="section-title"><span class="lang-en">🩺 Diabetes Risk Assessment</span><span class="lang-my" style="display:none;">🩺 Penilaian Risiko Diabetes</span></h2>
+
+  <div class="reminder-box">
+    <p><span class="lang-en"><strong>Reminder:</strong> This system helps healthcare professionals identify early risk patterns and encourage proactive health conversations.
+It complements clinical judgment and outreach efforts.</span><span class="lang-my" style="display:none;"><strong>Peringatan:</strong> Sistem ini membantu profesional penjagaan kesihatan mengenal pasti corak risiko awal dan menggalakkan perbualan kesihatan proaktif.
+Ia melengkapi pertimbangan klinikal dan usaha jangkauan.</span></p>
+  </div>
+
+  <form id="diabetesForm">
+    <div class="form-grid">
+      
+      <div class="field">
+        <label for="Age" class="lang-en">🎂 Age</label>
+        <label for="Age" class="lang-my" style="display:none;">🎂 Umur</label>
+        <input type="number" id="Age" name="Age" required />
+        <span class="tooltip">
+          <span class="lang-en">Enter your age</span>
+          <span class="lang-my" style="display:none;">Masukkan 
+umur anda</span>
+        </span>
+      </div>
+      
+      <div class="field">
+        <label for="BMI" class="lang-en">⚖️ BMI</label>
+        <label for="BMI" class="lang-my" style="display:none;">⚖️ BMI</label>
+        <input type="number" step="0.1" id="BMI" name="BMI" required />
+        <span class="tooltip">
+          <span class="lang-en">Body Mass Index (e.g. 22.5)</span>
+          <span 
+class="lang-my" style="display:none;">Indeks Jisim Badan (cth. 22.5)</span>
+        </span>
+      </div>
+      
+      <div class="field">
+        <label for="FastingGlucose" class="lang-en">🩸 Fasting Glucose</label>
+        <label for="FastingGlucose" class="lang-my" style="display:none;">🩸 Glukosa Puasa</label>
+        <input type="number" step="0.1" id="FastingGlucose" name="FastingGlucose" required />
+        <span class="tooltip">
+          <span class="lang-en">Blood sugar after fasting (mg/dL)</span>
+          <span class="lang-my" style="display:none;">Gula darah selepas puasa (mg/dL)</span>
+        </span>
+      </div>
+      
+      <div class="field">
+        <label for="HbA1c" class="lang-en">📊 HbA1c</label>
+        <label for="HbA1c" class="lang-my" style="display:none;">📊 HbA1c</label>
+        <input type="number" step="0.1" id="HbA1c" name="HbA1c" required />
+        <span class="tooltip">
+          <span class="lang-en">Average blood sugar over 3 
+months (%)</span>
+          <span class="lang-my" style="display:none;">Purata gula darah sepanjang 3 bulan (%)</span>
+        </span>
+      </div>
+  
+      <div class="field">
+        <label for="BloodPressure" class="lang-en">💓 Blood Pressure</label>
+        <label for="BloodPressure" class="lang-my" style="display:none;">💓 Tekanan Darah</label>
+        <input type="number" step="0.1" id="BloodPressure" name="BloodPressure" required />
+        <span class="tooltip">
+          <span class="lang-en">Systolic pressure (mmHg)</span>
+          <span class="lang-my" style="display:none;">Tekanan sistolik (mmHg)</span>
+        </span>
+      </div>
+      
+      <div class="field">
+        <label for="Cholesterol" class="lang-en">🧬 Cholesterol</label>
+        <label for="Cholesterol" class="lang-my" style="display:none;">🧬 Kolesterol</label>
+        <input type="number" step="0.1" id="Cholesterol" name="Cholesterol" required />
+        <span class="tooltip">
+          <span class="lang-en">Total cholesterol (mg/dL)</span>
+          <span class="lang-my" style="display:none;">Jumlah kolesterol (mg/dL)</span>
+        </span>
+      </div>
+      
+      <div class="field">
+        <label for="PhysicalActivity" class="lang-en">🏃 Physical Activity</label>
+        <label for="PhysicalActivity" class="lang-my" style="display:none;">🏃 Aktiviti Fizikal</label>
+        <select id="PhysicalActivity" name="PhysicalActivity" required>
+            <option value="0" class="lang-en">Sedentary</option><option value="0" class="lang-my" style="display:none;">Tidak Aktif</option>
+            <option value="1" class="lang-en">Light</option><option value="1" class="lang-my" style="display:none;">Ringan</option>
+            <option value="2" class="lang-en">Moderate</option><option value="2" class="lang-my" style="display:none;">Sederhana</option>
+            <option value="3" class="lang-en">Active</option><option value="3" class="lang-my" style="display:none;">Aktif</option>
+        </select>
+        <span class="tooltip">
+          <span class="lang-en">Your typical weekly activity level</span>
+          <span class="lang-my" style="display:none;">Tahap aktiviti mingguan biasa anda</span>
+        </span>
+      </div>
+      
+      <div class="field">
+        <label for="FamilyHistory" class="lang-en">👨‍👩‍👧‍👦 Family History</label>
+        <label for="FamilyHistory" class="lang-my" style="display:none;">👨‍👩‍👧‍👦 Sejarah Keluarga</label>
+        <select id="FamilyHistory" name="FamilyHistory" required>
+            <option value="0" class="lang-en">No</option><option value="0" class="lang-my" style="display:none;">Tidak</option>
+            <option value="1" class="lang-en">Yes</option><option value="1" class="lang-my" style="display:none;">Ya</option>
+        </select>
+        <span class="tooltip">
+          <span class="lang-en">Any family history of diabetes?</span>
+          <span class="lang-my" style="display:none;">Ada sejarah keluarga diabetes?</span>
+        </span>
+      </div>
+    </div>
+    <button type="submit" class="button" id="submitBtn"><span class="lang-en">🔍 Predict Risk</span><span class="lang-my" style="display:none;">🔍 Ramal Risiko</span></button>
+  </form>
+
+  <div id="loading" style="display: none;">
+      <p style="text-align: center; font-style: italic;">Processing prediction...</p>
+  </div>
+
+  <div id="result" class="result-box hidden"></div>
+  
+  <div id="receipt" class="receipt" style="display: none;">
+    <h2 class="lang-en">🩺 Diabetes Risk Summary</h2><h2 class="lang-my" style="display:none;">🩺 Ringkasan Risiko Diabetes</h2>
+    
+    <hr>
+    <div id="printReceipt">
+    </div>
+    <hr>
+    
+    <div id="reminderSection">
+      <h3 class="lang-en">✅ Health Reminders</h3><h3 class="lang-my" style="display:none;">✅ Peringatan Kesihatan</h3>
+      <ul>
+        <li><span class="lang-en">📅 Annual health checkups</span><span class="lang-my" style="display:none;">📅 Pemeriksaan kesihatan tahunan</span></li>
+        <li><span class="lang-en">🥗 Balanced diet: grains, veggies, lean proteins</span><span class="lang-my" style="display:none;">🥗 Diet seimbang: bijirin, sayuran, protein tanpa lemak</span></li>
+        <li><span class="lang-en">🚫 Limit sugary drinks & processed snacks</span><span class="lang-my" style="display:none;">🚫 Hadkan minuman manis & snek diproses</span></li>
+        <li><span class="lang-en">🏃 Exercise: 30 mins daily</span><span class="lang-my" style="display:none;">🏃 Senaman: 30 minit setiap hari</span></li>
+        <li><span class="lang-en">🚭 Avoid smoking & alcohol</span><span class="lang-my" style="display:none;">🚭 Elakkan merokok & alkohol</span></li>
+        <li><span class="lang-en">📈 Track blood pressure, cholesterol, glucose</span><span class="lang-my" style="display:none;">📈 Jejaki tekanan darah, kolesterol, glukosa</span></li>
+        <li><span class="lang-en">🧘 Manage stress with healthy habits</span><span class="lang-my" style="display:none;">🧘 Urus tekanan dengan tabiat sihat</span></li>
+      </ul>
+      <hr>
+      <p>
+        <strong class="lang-en">Reminder:</strong> Prevention is powerful. You're on the right track — keep it up!
+        <strong class="lang-my" style="display:none;">Peringatan:</strong> Pencegahan itu penting. Anda berada di landasan yang betul — teruskan!
+      </p>
+      <p>
+        <strong class="lang-en">System Purpose:</strong> Supports long-term wellness, not just short-term checks.
+        <strong class="lang-my" style="display:none;">Tujuan Sistem:</strong> Menyokong kesihatan jangka panjang, bukan sekadar pemeriksaan jangka pendek.
+      </p>
+    </div>
+
+    <p class="footer">© 2025 Alicia Jawai Final Year Project<br>University of Technology Sarawak</p>
+  </div>
+</div>
+<style>
+/* This inline CSS block defines the core appearance and print styles for the receipt. */
+.receipt {
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+width: 360px;
+  margin: 30px auto;
+  padding: 24px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #fefefe;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+color: #333;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.receipt h2 {
+  text-align: center;
+  font-size: 1.4em;
+  color: #005b96;
+  margin-bottom: 10px;
+}
+
+.receipt h3 {
+  font-size: 1.1em;
+  margin-bottom: 8px;
+  color: #00796b;
+  border-left: 4px solid #00796b;
+  padding-left: 8px;
+}
+
+.receipt ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.receipt li {
+  margin-bottom: 6px;
+  font-size: 0.95em;
+}
+
+.receipt p {
+  font-size: 0.95em;
+  margin: 6px 0;
+}
+
+.receipt hr {
+  border: none;
+  border-top: 1px dashed #ccc;
+margin: 16px 0;
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.8em;
+  color: #777;
+  margin-top: 20px;
+}
+
+/* Styles for success, warning, and error messages (used by JS) */
+
+.result-box.error {
+  background-color: #fdecea;
+border: 1px solid #f5c2c7;
+  color: #b71c1c;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-family: 'Segoe UI', sans-serif;
+  margin-top: 20px;
+box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  animation: shake 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px);
+}
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0);
+}
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px);
+}
+  100% { transform: translateX(0); }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+}
+  .receipt, .receipt * {
+    visibility: visible;
+  }
+  .receipt {
+    position: absolute;
+left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+</style>
+
+{% endblock %}

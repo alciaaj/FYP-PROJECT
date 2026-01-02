@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}
+    <span class="lang-en">Model Insights</span><span class="lang-my" style="display:none;">Analisis Model</span> | Diabetes Risk Predictor
+{% endblock %}
+{% block content %}
+<section class="card">
+    <h2 class="section-title">
+        <span class="lang-en">Model Performance and Insights</span>
+        <span class="lang-my" style="display:none;">Prestasi dan Analisis Model</span>
+    </h2>
+
+    {% if metrics and metrics.mean_auc_score != 'N/A' %}
+    
+    <div class="sub-card">
+        <h3>
+            <span class="lang-en">Core Performance Metrics</span>
+            <span class="lang-my" style="display:none;">Metrik Prestasi Teras</span>
+        </h3>
+        
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            
+            <div class="field">
+                <label for="auc" class="lang-en">AUC Score (5-Fold CV)</label>
+                <label for="auc" class="lang-my" style="display:none;">Skor AUC (5-Lapis CV)</label>
+                <input type="text" id="auc" value="{{ metrics.mean_auc_score }}" readonly>
+                <span class="tooltip-info">
+                    <span class="lang-en">Area Under the Curve (Higher is better).</span>
+                    <span class="lang-my" style="display:none;">Kawasan Di Bawah Lengkung (Lebih tinggi lebih baik).</span>
+                </span>
+            </div>
+
+            <div class="field">
+                <label for="accuracy" class="lang-en">Training Accuracy</label>
+                <label for="accuracy" class="lang-my" style="display:none;">Ketepatan Latihan</label>
+                <input type="text" id="accuracy" value="{{ metrics.final_accuracy }}" readonly>
+                <span class="tooltip-info">
+                    <span class="lang-en">Accuracy on the full training dataset.</span>
+                    <span class="lang-my" style="display:none;">Ketepatan pada set data latihan penuh.</span>
+                </span>
+            </div>
+
+            <div class="field">
+                <label for="validation" class="lang-en">Validation Method</label>
+                <label for="validation" class="lang-my" style="display:none;">Kaedah Pengesahan</label>
+                <input type="text" id="validation" value="{{ metrics.validation_method }}" readonly>
+                <span class="tooltip-info">
+                    <span class="lang-en">Ensures reliable generalization.</span>
+                    <span class="lang-my" style="display:none;">Memastikan generalisasi yang boleh dipercayai.</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="sub-card">
+        <h3>
+            <span class="lang-en">Top Feature Importance (Model Justification)</span>
+            <span class="lang-my" style="display:none;">Kepentingan Ciri Utama (Justifikasi Model)</span>
+        </h3>
+        
+        <ul class="info-list">
+            {% for feature, importance in metrics.top_features.items() %}
+            <li>
+                <span class="importance-score">{{ '%0.4f' % importance }}</span>
+                <span class="lang-en">Importance Score for <strong>{{ feature }}</strong>.</span>
+                <span class="lang-my" style="display:none;">Skor Kepentingan untuk <strong>{{ feature }}</strong>.</span>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="tooltip-info mt-2">
+            <span class="lang-en">The importance score indicates how much each variable contributes to the final risk prediction.</span>
+            <span class="lang-my" style="display:none;">Skor kepentingan menunjukkan sejauh mana setiap pemboleh ubah menyumbang kepada ramalan risiko akhir.</span>
+        </p>
+    </div>
+    
+    {% else %}
+    <div class="result-box error">
+        <p>
+            <span class="lang-en">❌ Error: Model metrics failed to load. Please run <strong>train_model.py</strong> to generate model_metrics.json.</span>
+            <span class="lang-my" style="display:none;">❌ Ralat: Metrik model gagal dimuatkan. Sila jalankan <strong>train_model.py</strong> untuk menjana model_metrics.json.</span>
+        </p>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

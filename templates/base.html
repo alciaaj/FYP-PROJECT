@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+      <title>{% block title %}Diabetes Risk Predictor{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <ul>
+      <li><a href="{{ url_for('index') }}" class="lang-en">Home</a><a href="{{ url_for('index') }}" class="lang-my" style="display:none;">Laman Utama</a></li>
+      <li><a href="{{ url_for('model_insights') }}" class="lang-en">Model Insights</a><a href="{{ url_for('model_insights') }}" class="lang-my" style="display:none;">Analisis Model</a></li> 
+      <li><a href="{{ url_for('prediction') }}" class="lang-en">Prediction</a><a href="{{ url_for('prediction') }}" class="lang-my" style="display:none;">Ramalan</a></li>
+      <li><a href="{{ url_for('contact') }}" class="lang-en">Contact</a><a href="{{ url_for('contact') }}" class="lang-my" style="display:none;">Hubungi</a></li>
+      <li><a href="{{ url_for('about') }}" class="lang-en">About</a><a href="{{ url_for('about') }}" class="lang-my" style="display:none;">Tentang</a></li>
+    </ul>
+    
+    <div class="nav-toggles">
+        <button id="darkModeBtn">🌙</button>
+        <button id="langToggleBtn">🌐</button>
+    </div>
+
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <button id="back-to-top">↑ Back to Top</button>
+    <p>© 2025 Alicia Jawai |
+Final Year Project | University of Technology Sarawak</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
